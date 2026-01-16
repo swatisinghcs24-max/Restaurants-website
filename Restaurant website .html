@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Delizioso — Interactive Restaurant</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">D</div>
+        <div>
+          <h1>Delizioso</h1>
+          <div style="font-size:12px;color:var(--muted)">Italian • Modern • Cozy</div>
+        </div>
+      </div>
+
+      <nav aria-label="Main navigation">
+        <a href="#menu">Menu</a>
+        <a href="#reserve">Reservation</a>
+        <a href="#about">About</a>
+      </nav>
+
+      <div class="actions">
+        <button class="ghost" id="themeBtn" title="Theme (fun)">✨ Theme</button>
+        <button class="btn" id="orderNow">Order Now</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-card">
+        <span class="kicker">Chef's Special</span>
+        <h2>Authentic flavours. Fresh ingredients. <br><span style="color:var(--muted);font-weight:600;font-size:18px">Delivered with love.</span></h2>
+        <p>Browse our seasonal menu — add items to the cart, filter by category, and reserve a table!</p>
+
+        <div class="search" role="search">
+          <input id="searchInput" placeholder="Search dishes, e.g. 'pasta', 'chocolate'..." />
+          <button class="ghost" id="searchBtn">Search</button>
+        </div>
+
+        <div style="display:flex;gap:12px;margin-top:14px;align-items:center">
+          <div style="font-size:13px;color:var(--muted)">Free delivery above ₹799 • Open today 11:00–22:30</div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="dish-plate pulse" aria-hidden="true">
+          <div class="dish">🍝 Pasta</div>
+        </div>
+        <div style="font-size:13px;color:var(--muted)">Try our signature Truffle Alfredo or the Spicy Arrabiata.</div>
+      </div>
+    </section>
+
+    <main>
+      <section id="menu" aria-labelledby="menuTitle">
+        <div style="display:flex;justify-content:space-between;align-items:end;">
+          <h3 id="menuTitle" style="margin:0">Our Menu</h3>
+          <div style="color:var(--muted);font-size:13px">Tap items to add to your cart</div>
+        </div>
+
+        <div class="controls" id="filters">
+          <div class="chip active" data-cat="all">All</div>
+          <div class="chip" data-cat="starters">Starters</div>
+          <div class="chip" data-cat="mains">Mains</div>
+          <div class="chip" data-cat="desserts">Desserts</div>
+          <div class="chip" data-cat="drinks">Drinks</div>
+        </div>
+
+        <div class="grid" id="menuGrid" aria-live="polite">
+          <!-- Menu cards inserted by JS -->
+        </div>
+      </section>
+
+      <section style="margin-top:22px" id="reserve">
+        <div class="split">
+          <div>
+            <h4 style="margin:0 0 10px 0">Reservation</h4>
+            <div class="form">
+              <form id="reserveForm">
+                <label for="name">Name</label>
+                <input id="name" required placeholder="Your name" />
+
+                <label for="people">People</label>
+                <select id="people">
+                  <option value="1">1 person</option>
+                  <option value="2">2 people</option>
+                  <option value="3">3 people</option>
+                  <option value="4">4 people</option>
+                  <option value="5">5 people</option>
+                </select>
+
+                <label for="date">Date & Time</label>
+                <input id="date" type="datetime-local" required />
+
+                <label for="note">Note</label>
+                <textarea id="note" rows="3" placeholder="Any requests?"></textarea>
+
+                <button class="btn" type="submit">Reserve Table</button>
+                <div id="reserveMsg" class="small" style="margin-top:10px"></div>
+              </form>
+            </div>
+          </div>
+
+          <aside>
+            <h4 style="margin:0 0 10px 0">About Delizioso</h4>
+            <div class="form small">
+              <p style="margin-top:0;color:var(--muted)">Family recipes, done right. We focus on seasonal produce and house-made pastas.</p>
+              <p style="margin:0 0 6px 0;"><strong>Location:</strong> 12 Food Lane, Cityville</p>
+              <p style="margin:0 0 6px 0;"><strong>Phone:</strong> +91 12345 67890</p>
+              <div style="margin-top:8px">
+                <button class="ghost" id="viewMenuMobile">View Menu</button>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <footer id="about">
+        <div style="margin-top:18px">Made with ❤️ — Delizioso © <span id="year"></span></div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Cart button -->
+  <button class="cart-btn" id="cartBtn" aria-label="Open cart">🧾</button>
+  <div class="cart-count" id="cartCount" style="display:none">0</div>
+
+  <!-- Cart overlay -->
+  <div class="overlay" id="overlay">
+    <div class="cart-modal" role="dialog" aria-modal="true" aria-label="Your cart">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h3 style="margin:0">Your Order</h3>
+        <button class="ghost" id="closeCart">Close</button>
+      </div>
+      <div class="cart-list" id="cartList">
+        <!-- items -->
+      </div>
+
+      <div class="checkout">
+        <div class="total">Total: ₹<span id="cartTotal">0</span></div>
+        <div style="display:flex;gap:8px">
+          <button class="ghost" id="clearCart">Clear</button>
+          <button class="btn" id="checkoutBtn">Checkout</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
